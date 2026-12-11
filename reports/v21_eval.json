@@ -1,0 +1,62 @@
+{
+  "model_path": "/home/pose/qwen35-sec-work/outputs/qwen35-9b-appsec-v21/final_lora",
+  "total_eval_seconds": 270.34,
+  "pentest_eval": {
+    "total": 241,
+    "parsed": 241,
+    "correct": 214,
+    "accuracy": 0.888
+  },
+  "cve_triage_eval": {
+    "total": 100,
+    "parsed": 100,
+    "correct": 53,
+    "accuracy": 0.53
+  },
+  "sample_predictions": {
+    "pentest": [
+      {
+        "id": "pentest_eval_0",
+        "raw": "Answer: A",
+        "pred": "A",
+        "expected": "D"
+      },
+      {
+        "id": "pentest_eval_1",
+        "raw": "Answer: A",
+        "pred": "A",
+        "expected": "B"
+      },
+      {
+        "id": "pentest_eval_2",
+        "raw": "Answer: C",
+        "pred": "C",
+        "expected": "C"
+      }
+    ],
+    "cve_triage": [
+      {
+        "id": "CVE-2025-0001",
+        "raw": "Severity: MEDIUM",
+        "pred": "MEDIUM",
+        "expected": "MEDIUM"
+      },
+      {
+        "id": "CVE-2025-0005",
+        "raw": "Severity: MEDIUM",
+        "pred": "MEDIUM",
+        "expected": "HIGH"
+      },
+      {
+        "id": "CVE-2025-0007",
+        "raw": "Severity: HIGH",
+        "pred": "HIGH",
+        "expected": "MEDIUM"
+      }
+    ]
+  },
+  "qualitative_samples": {
+    "appsec_audit_tr": "Let me analyze this Flask endpoint from a security perspective.\n\nThe code uses `send_file` with a user-supplied filename from the URL query parameter. This is a classic path traversal vulnerability. An attacker could supply something like `../../etc/passwd` to access files outside the intended directory.\n\nCWE number: CWE-22 (Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal'))\n\nSecure fix: Use `send_from_directory` instead of `send_file`, which automatically prevents path traversal attacks.\n</think>\n\n### Güvenlik Analizi\n\n**Sorun:** `send_file` fonksiyonu, kullanıcıdan gelen dosya adını doğrudan kullanır. Bu, **Path Traversal (Dosya Yolu Geçiş)** saldırısına açık bir zayıflıktır. Saldırgan `../../etc/passwd` gibi parametreler göndererek sunucudaki herhangi bir dosyaya erişebilir.\n\n**CWE Numarası:** CWE-22 (Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal'))\n\n### Güvenli Düzeltme\n\n```python\nfrom flask import send_from_directory\n\n@app.route('/download')\ndef download():\n    fn = request.args.get('file')\n    return send_from_directory('/var/app/uploads', fn)\n```\n\n**Açıklama:** `send_from_directory` fonksiyonu, Flask'in kendi güvenlik önlemlerini kullanarak dosya yolu geçiş saldırılarını otomatik olarak engeller. Bu sayede sadece `/var/app/uploads` dizini içindeki dosyalara erişim sağlanır.",
+    "hermes_tool_retention": "Let me look up the details for CVE-2025-12345 using the search_cve tool.\n</think>\n\n<tool_call>\n{\"name\": \"search_cve\", \"params\": {\"cve_id\": \"CVE-2025-12345\"}}\n</tool_call>"
+  }
+}

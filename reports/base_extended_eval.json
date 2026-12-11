@@ -1,0 +1,64 @@
+{
+  "model_path": "unsloth/Qwen3.5-9B",
+  "total_eval_seconds": 873.95,
+  "code_audit_cwe_eval": {
+    "total": 100,
+    "parsed": 100,
+    "correct": 44,
+    "accuracy": 0.44
+  },
+  "cve_triage_cot_eval": {
+    "total": 100,
+    "parsed": 26,
+    "correct": 3,
+    "accuracy": 0.03
+  },
+  "sample_predictions": {
+    "code_audit_cwe": [
+      {
+        "id": "code_v2_0",
+        "expected": "CWE-79",
+        "found": [
+          "CWE-79"
+        ],
+        "raw": "**Primary CWE ID:** CWE-79 (Improper Neutralization of Input During Web Output)\n\n**Root Cause:** The function directly interpolates unsanitized user-supplied data (`fields.name` and `fields.bio`) into a JavaScript string template that is subsequently rendered as HTML, allowing an attacker to inject arbitrary"
+      },
+      {
+        "id": "code_v2_1",
+        "expected": "CWE-78",
+        "found": [
+          "CWE-78"
+        ],
+        "raw": "**Primary CWE ID:** CWE-78 (OS Command Injection)\n\n**Root Cause:** The function concatenates the user-supplied `arg` string directly into a shell command without sanitization or parameterization, allowing an attacker to inject arbitrary OS commands via the `shell=True` execution context."
+      },
+      {
+        "id": "code_v2_2",
+        "expected": "CWE-78",
+        "found": [
+          "CWE-78"
+        ],
+        "raw": "**Primary CWE ID:** CWE-78 (OS Command Injection)\n\n**Root Cause:** The function constructs a shell command string using an unsanitized user-supplied argument (`arg`) within an f-string and executes it via `subprocess.run` with `shell=True`, allowing an attacker to inject arbitrary OS commands"
+      }
+    ],
+    "cve_triage_cot": [
+      {
+        "id": "CVE-2025-0001",
+        "expected": "MEDIUM",
+        "pred": "LOW",
+        "raw": " rationale.\n        *   Summarize key impact.\n        *   Provide defensive mitigation.\n        *   End with `Severity: <CRITICAL|HIGH|MEDIUM|LOW>`.\n    *   **Constraint:** The CVE number provided (CVE-2025-0001) is a placeholder/fictional number (current date"
+      },
+      {
+        "id": "CVE-2025-0005",
+        "expected": "HIGH",
+        "pred": null,
+        "raw": "CVE:**\n    *   **CVE ID:** CVE-2025-0005.\n    *   **Note:** This is a hypothetical/future CVE (2025). It does not exist in public databases yet. I must treat it as a hypothetical scenario based on the provided description.\n    *   **Component:** XOCL driver. ("
+      },
+      {
+        "id": "CVE-2025-0007",
+        "expected": "MEDIUM",
+        "pred": null,
+        "raw": "|MEDIUM|LOW>`.\n    *   **Context:** CVE-2025-0007 is a hypothetical/future CVE (as of my current knowledge cutoff, 2024, CVE-2025 does not exist yet). This is a simulation/triage exercise based on the provided text.\n\n2.  **Analyze the Vulnerability Description"
+      }
+    ]
+  }
+}

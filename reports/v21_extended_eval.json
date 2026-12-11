@@ -1,0 +1,64 @@
+{
+  "model_path": "/home/pose/qwen35-sec-work/outputs/qwen35-9b-appsec-v21/final_lora",
+  "total_eval_seconds": 760.85,
+  "code_audit_cwe_eval": {
+    "total": 100,
+    "parsed": 100,
+    "correct": 25,
+    "accuracy": 0.25
+  },
+  "cve_triage_cot_eval": {
+    "total": 100,
+    "parsed": 95,
+    "correct": 41,
+    "accuracy": 0.41
+  },
+  "sample_predictions": {
+    "code_audit_cwe": [
+      {
+        "id": "code_v2_0",
+        "expected": "CWE-79",
+        "found": [
+          "CWE-79"
+        ],
+        "raw": "**Primary CWE ID:** CWE-79 (Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting'))\n\n**Root Cause:** Cross-Site Scripting (XSS) vulnerabilities can occur when user input is not properly sanitized before being rendered in the browser."
+      },
+      {
+        "id": "code_v2_1",
+        "expected": "CWE-78",
+        "found": [
+          "CWE-78"
+        ],
+        "raw": "**Primary CWE ID:** CWE-78 (Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection'))\n\n**Root Cause:** The use of `eval()` function in Python can lead to arbitrary code execution if not used properly."
+      },
+      {
+        "id": "code_v2_2",
+        "expected": "CWE-78",
+        "found": [
+          "CWE-78"
+        ],
+        "raw": "**Primary CWE ID:** CWE-78 (Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection'))\n\n**Root Cause:** The use of `subprocess.run()` function without proper error handling can lead to command injection vulnerabilities."
+      }
+    ],
+    "cve_triage_cot": [
+      {
+        "id": "CVE-2025-0001",
+        "expected": "MEDIUM",
+        "pred": "HIGH",
+        "raw": "y an authenticated arbitrary file read vulnerability.\n- **Recommended Mitigation:** Upgrade affected components to the vendor-patched release, restrict network/auth exposure to the vulnerable surface, and monitor logs for exploitation attempts.\n\nSeverity: HIGH"
+      },
+      {
+        "id": "CVE-2025-0005",
+        "expected": "HIGH",
+        "pred": "MEDIUM",
+        "raw": "otentially resulting in crash or denial of service.\n- **Recommended Mitigation:** Upgrade affected components to the vendor-patched release, restrict network/auth exposure to the vulnerable surface, and monitor logs for exploitation attempts.\n\nSeverity: MEDIUM"
+      },
+      {
+        "id": "CVE-2025-0007",
+        "expected": "MEDIUM",
+        "pred": "HIGH",
+        "raw": "sing confidentiality, integrity, and/or availability.\n- **Recommended Mitigation:** Upgrade affected components to the vendor-patched release, restrict network/auth exposure to the vulnerable surface, and monitor logs for exploitation attempts.\n\nSeverity: HIGH"
+      }
+    ]
+  }
+}

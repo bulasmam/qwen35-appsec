@@ -1,0 +1,101 @@
+{
+    "gpu":  "NVIDIA GeForce RTX 5060 Ti 16GB",
+    "server_flags":  "-ngl 99 -c 8192 -ctk q8_0 -ctv q8_0 --jinja",
+    "all_passed":  true,
+    "quants":  [
+                   {
+                       "quant":  "Q5_K_M",
+                       "file_name":  "Qwen3.5-9B-AppSec-v2.1-Q5_K_M.gguf",
+                       "size_bytes":  6669281088,
+                       "size_gb":  6.21,
+                       "prompt_tok_s":  498.57,
+                       "decode_tok_s":  50.8,
+                       "cwe22_flask_tr":  {
+                                              "passed":  true,
+                                              "prompt_tok_s":  324.09,
+                                              "decode_tok_s":  49.42,
+                                              "reasoning_chars":  590,
+                                              "content_excerpt":  "### Güvenlik Analizi\n\n**CWE Numarası:** CWE-22 (Path Traversal)\n\n**Açıklama:** Flask uygulamasında `send_file` fonksiyonu ile dosya indirme işlemi yapılırken, kullanıcıdan gelen dosya adı parametresi doğrulanmadan doğrudan dosya yoluna eklenmektedir. Bu durum, \"Path Traversal\" (Yol Geçiş) saldırısına açık bir yapı oluşturur. Saldırgan, `../../../` gibi özel karakterler kullanarak uygulama dışındaki dosyalara erişebilir.\n\n### Güvenli ve Optimize E"
+                                          },
+                       "cwe78_cmd_inj":  {
+                                             "passed":  true,
+                                             "prompt_tok_s":  673.06,
+                                             "decode_tok_s":  52.18,
+                                             "reasoning_chars":  1121,
+                                             "content_excerpt":  "### Primary MITRE CWE ID\n**CWE-78** (Improper Neutralization of Special Elements used in an OS Command (\u0027OS Command Injection\u0027))\n\n### Root Cause\nThe function does not sanitize or validate the `host` parameter before passing it to a shell command, leading to potential command injection vulnerabilities.\n\n### Secure Optimized Version\n```python\nimport subprocess\nimport re\n\ndef ping_host(host: str):\n    # Validate and sanitize the host parameter\n    i"
+                                         }
+                   },
+                   {
+                       "quant":  "Q4_K_M",
+                       "file_name":  "Qwen3.5-9B-AppSec-v2.1-Q4_K_M.gguf",
+                       "size_bytes":  5831993152,
+                       "size_gb":  5.43,
+                       "prompt_tok_s":  512.43,
+                       "decode_tok_s":  59.73,
+                       "cwe22_flask_tr":  {
+                                              "passed":  true,
+                                              "prompt_tok_s":  348.33,
+                                              "decode_tok_s":  60.01,
+                                              "reasoning_chars":  1692,
+                                              "content_excerpt":  "## Güvenlik Analizi\n\n**Ana CWE:** CWE-22 (Path Traversal)\n\n**Sorunlar:**\n1. **Path Traversal (Dosya Yolu Geçiş):** Kullanıcıdan gelen `file` parametresi doğrudan dosya yoluna ekleniyor. `../../` gibi sıfır byte atlayıcılar ile `/var/app/uploads` dışındaki dosyalara erişim sağlanabilir.\n2. **Güvensiz Doğrudan Nesne Referansı (IDOR):** Kullanıcı, hangi dosyanın indirileceğini belirleyebilir.\n3. **Girdi Doğrulama Eksikliği:** Dosyanın varlığı, türü "
+                                          },
+                       "cwe78_cmd_inj":  {
+                                             "passed":  true,
+                                             "prompt_tok_s":  676.54,
+                                             "decode_tok_s":  59.45,
+                                             "reasoning_chars":  1026,
+                                             "content_excerpt":  "### Primary MITRE CWE ID\n**CWE-78** — Improper Neutralization of Special Elements used in an OS Command (\u0027OS Command Injection\u0027)\n\n### Root Cause\nThe function does not properly sanitize or validate the `host` parameter before passing it to the shell command, leading to potential command injection vulnerabilities.\n\n### Secure Optimized Version\n```python\nimport subprocess\nimport re\n\ndef ping_host(host: str):\n    # Validate and sanitize the host para"
+                                         },
+                       "cve_triage_critical_check":  {
+                                                         "passed":  true,
+                                                         "prompt_tok_s":  529.56,
+                                                         "decode_tok_s":  50.04,
+                                                         "excerpt":  "Severity: CRITICAL"
+                                                     }
+                   },
+                   {
+                       "quant":  "IQ4_XS",
+                       "file_name":  "Qwen3.5-9B-AppSec-v2.1-IQ4_XS.gguf",
+                       "size_bytes":  5389330240,
+                       "size_gb":  5.02,
+                       "prompt_tok_s":  554.64,
+                       "decode_tok_s":  65.1,
+                       "cwe22_flask_tr":  {
+                                              "passed":  true,
+                                              "prompt_tok_s":  378.91,
+                                              "decode_tok_s":  65.12,
+                                              "reasoning_chars":  645,
+                                              "content_excerpt":  "## Güvenlik Analizi\n\n**CWE:** CWE-22 (Path Traversal)\n\n**Sorun:** Flask\u0027un `send_file` fonksiyonu, kullanıcıdan gelen dosya yolunu doğrudan kullanmaktadır. Bu durum, path traversal saldırılarına açık bir yapı oluşturur.\n\n## Güvenli Optimizasyon\n\n```python\nfrom flask import Flask, request, send_file, abort\nimport os\n\napp = Flask(__name__)\n\n@app.route(\u0027/download\u0027)\ndef download():\n    fn = request.args.get(\u0027file\u0027)\n    \n    # Güvenli yol kontrolü\n   "
+                                          },
+                       "cwe78_cmd_inj":  {
+                                             "passed":  true,
+                                             "prompt_tok_s":  730.38,
+                                             "decode_tok_s":  65.07,
+                                             "reasoning_chars":  1007,
+                                             "content_excerpt":  "**Primary MITRE CWE ID:** CWE-78 (Improper Neutralization of Special Elements used in an OS Command (\u0027OS Command Injection\u0027))\n\n**Root Cause:** The function does not sanitize or validate the `host` parameter, allowing an attacker to inject malicious commands via the shell.\n\n**Minimal Secure Fix:**\n```python\nimport subprocess\nimport re\n\ndef ping_host(host: str):\n    # Validate and sanitize the host parameter\n    if not re.match(r\u0027^[a-zA-Z0-9\\-\\.]+$"
+                                         }
+                   },
+                   {
+                       "quant":  "IQ3_M",
+                       "file_name":  "Qwen3.5-9B-AppSec-v2.1-IQ3_M.gguf",
+                       "size_bytes":  4576257856,
+                       "size_gb":  4.26,
+                       "prompt_tok_s":  604.08,
+                       "decode_tok_s":  59.57,
+                       "cwe22_flask_tr":  {
+                                              "passed":  true,
+                                              "prompt_tok_s":  607.28,
+                                              "decode_tok_s":  61.63,
+                                              "reasoning_chars":  1335,
+                                              "content_excerpt":  "## Güvenlik Analizi\n\n**Sorun:** Kullanıcıdan gelen `file` parametresini doğrudan dosya yolu olarak kullanmak, **Path Traversal (Yol Geçişli Saldırısı)** ve **Arbitrary File Access (İstenmeyen Dosya Erişimi)** riski oluşturur.\n\n**CWE Numarası:** CWE-22 (Improper Limitation of a Pathname to a Restricted Directory)\n\n## Güvenli Düzeltme\n\n```python\nimport os\nfrom flask import request, send_file, abort\n\n@app.route(\u0027/download\u0027)\ndef download():\n    fn = "
+                                          },
+                       "cwe78_cmd_inj":  {
+                                             "passed":  true,
+                                             "prompt_tok_s":  600.88,
+                                             "decode_tok_s":  57.51,
+                                             "reasoning_chars":  1088,
+                                             "content_excerpt":  "**Primary MITRE CWE ID:** CWE-78 (Improper Neutralization of Special Elements used in an OS Command (\u0027OS Command Injection\u0027))\n\n**Root Cause:** In Python, improper handling of user input can lead to command injection vulnerabilities, allowing attackers to execute arbitrary commands.\n\n**Secure Fix:**\n```python\nimport subprocess\nimport re\n\ndef ping_host(host: str):\n    # Validate and sanitize the input\n    if not re.match(r\"^[a-zA-Z0-9_]*$\", host):\n"
+                                         }
+                   }
+               ]
+}

@@ -1,0 +1,39 @@
+{
+  "dataset_version": "v2",
+  "train_total": 15933,
+  "val_total": 500,
+  "eval_pentest_total": 241,
+  "eval_code_audit_total": 200,
+  "eval_cve_triage_total": 100,
+  "train_by_source": {
+    "turkish_cot": 1934,
+    "code_secure_impl": 2569,
+    "circl_cve_triage_rich": 2415,
+    "code_audit_patch": 2473,
+    "hermes_tool_calling": 1060,
+    "pentesting_explanations": 4461,
+    "circl_cve_triage_concise": 954,
+    "bugbounty_pentest_en": 67
+  },
+  "val_by_source": {
+    "pentesting_explanations": 139,
+    "circl_cve_triage_concise": 28,
+    "code_audit_patch": 76,
+    "turkish_cot": 66,
+    "hermes_tool_calling": 39,
+    "code_secure_impl": 66,
+    "circl_cve_triage_rich": 85,
+    "bugbounty_pentest_en": 1
+  },
+  "duplicates_dropped": 634,
+  "code_holdout_skipped": 178,
+  "pentest_contamination_dropped": 241,
+  "final_eval_overlap": 0,
+  "char_len_p50": 2039,
+  "char_len_p95": 4458,
+  "char_len_max": 7496,
+  "licenses": [
+    "Apache-2.0",
+    "CC-BY-4.0"
+  ]
+}

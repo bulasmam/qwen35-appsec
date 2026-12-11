@@ -1,0 +1,64 @@
+{
+  "model_path": "/home/pose/qwen35-sec-work/outputs/qwen35-9b-appsec-v2/final_lora",
+  "total_eval_seconds": 752.91,
+  "code_audit_cwe_eval": {
+    "total": 100,
+    "parsed": 100,
+    "correct": 12,
+    "accuracy": 0.12
+  },
+  "cve_triage_cot_eval": {
+    "total": 100,
+    "parsed": 95,
+    "correct": 43,
+    "accuracy": 0.43
+  },
+  "sample_predictions": {
+    "code_audit_cwe": [
+      {
+        "id": "code_v2_0",
+        "expected": "CWE-79",
+        "found": [
+          "CWE-79"
+        ],
+        "raw": "CWE-79: Improper Input Validation in JavaScript can lead to Cross-Site Scripting (XSS) attacks. The root cause is the lack of proper sanitization or validation of user input before it's used in dynamic HTML content."
+      },
+      {
+        "id": "code_v2_1",
+        "expected": "CWE-78",
+        "found": [
+          "CWE-134"
+        ],
+        "raw": "CWE-134: In Python, improper handling of user input can lead to command injection vulnerabilities. The root cause is the lack of proper sanitization or validation of user input before it is used in a command."
+      },
+      {
+        "id": "code_v2_2",
+        "expected": "CWE-78",
+        "found": [
+          "CWE-134"
+        ],
+        "raw": "CWE-134: In Python, improper handling of user input can lead to command injection vulnerabilities. The use of f-strings or string formatting functions without proper sanitization can lead to this issue.\n\nThe root cause is the lack of input validation and sanitization before using user-provided data in a command"
+      }
+    ],
+    "cve_triage_cot": [
+      {
+        "id": "CVE-2025-0001",
+        "expected": "MEDIUM",
+        "pred": "MEDIUM",
+        "raw": "an authenticated arbitrary file read vulnerability.\n- **Recommended Mitigation:** Upgrade affected components to the vendor-patched release, restrict network/auth exposure to the vulnerable surface, and monitor logs for exploitation attempts.\n\nSeverity: MEDIUM"
+      },
+      {
+        "id": "CVE-2025-0005",
+        "expected": "HIGH",
+        "pred": "MEDIUM",
+        "raw": "otentially resulting in crash or denial of service.\n- **Recommended Mitigation:** Upgrade affected components to the vendor-patched release, restrict network/auth exposure to the vulnerable surface, and monitor logs for exploitation attempts.\n\nSeverity: MEDIUM"
+      },
+      {
+        "id": "CVE-2025-0007",
+        "expected": "MEDIUM",
+        "pred": "HIGH",
+        "raw": "sing confidentiality, integrity, and/or availability.\n- **Recommended Mitigation:** Upgrade affected components to the vendor-patched release, restrict network/auth exposure to the vulnerable surface, and monitor logs for exploitation attempts.\n\nSeverity: HIGH"
+      }
+    ]
+  }
+}

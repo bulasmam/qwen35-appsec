@@ -1,0 +1,60 @@
+{
+  "model_name": "unsloth/Qwen3.5-9B",
+  "train_rows": 12029,
+  "val_rows": 500,
+  "max_seq_len": 2048,
+  "lora_r": 16,
+  "effective_batch_size": 16,
+  "steps_done": 10,
+  "train_loss_avg": 1.3502861618995667,
+  "first_logged_loss": 1.639954924583435,
+  "last_logged_loss": 1.2080795764923096,
+  "loss_history": [
+    {
+      "step": 1,
+      "loss": 1.639954924583435
+    },
+    {
+      "step": 2,
+      "loss": 1.5625418424606323
+    },
+    {
+      "step": 3,
+      "loss": 1.5477744340896606
+    },
+    {
+      "step": 4,
+      "loss": 1.565380334854126
+    },
+    {
+      "step": 5,
+      "loss": 1.3808526992797852
+    },
+    {
+      "step": 6,
+      "loss": 1.1277439594268799
+    },
+    {
+      "step": 7,
+      "loss": 1.415177345275879
+    },
+    {
+      "step": 8,
+      "loss": 1.0582928657531738
+    },
+    {
+      "step": 9,
+      "loss": 0.9970636367797852
+    },
+    {
+      "step": 10,
+      "loss": 1.2080795764923096
+    }
+  ],
+  "peak_vram_gb": 12.692,
+  "load_seconds": 619.43,
+  "train_seconds": 233.71,
+  "sec_per_step": 23.371,
+  "est_steps_1_epoch": 752,
+  "est_hours_1_epoch": 4.88
+}

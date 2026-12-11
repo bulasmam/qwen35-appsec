@@ -1,0 +1,35 @@
+{
+  "train_total": 12029,
+  "val_total": 500,
+  "eval_pentest_total": 241,
+  "eval_code_audit_total": 200,
+  "eval_cve_triage_total": 100,
+  "train_by_source": {
+    "turkish_cot": 1912,
+    "code_secure_impl": 2008,
+    "pentesting_explanations": 3165,
+    "circl_cve_triage": 1911,
+    "code_audit_patch": 1902,
+    "hermes_tool_calling": 1064,
+    "bugbounty_pentest_en": 67
+  },
+  "val_by_source": {
+    "code_secure_impl": 79,
+    "pentesting_explanations": 135,
+    "circl_cve_triage": 89,
+    "code_audit_patch": 73,
+    "hermes_tool_calling": 35,
+    "turkish_cot": 88,
+    "bugbounty_pentest_en": 1
+  },
+  "duplicates_dropped": 438,
+  "pentest_contamination_dropped": 241,
+  "final_eval_overlap": 0,
+  "char_len_p50": 2113,
+  "char_len_p95": 4883,
+  "char_len_max": 7490,
+  "licenses": [
+    "Apache-2.0",
+    "CC-BY-4.0"
+  ]
+}

@@ -1,0 +1,40 @@
+# Python & virtualenvs
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Secrets & credentials
+.env
+.env.*
+*.key
+*.pem
+*token*
+auth.json
+
+# Raw training logs, local social drafts & backup renders
+reports/*.log
+reports/*TRAINING_DONE.txt
+reports/launch_posts.md
+reports/v21_final_card_matplotlib.png
+
+# Large model weights, datasets, caches & local GGUF exports
+exports/
+data/
+data_v2/
+data_v21/
+outputs/
+hf_cache/
+hf_staging/
+*.safetensors
+*.gguf
+*.bin
+*.pt
+*.pth
