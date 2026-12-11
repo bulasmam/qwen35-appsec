@@ -28,10 +28,11 @@ Write-Host "  Apache-2.0  |  Zero Eval Leakage  |  imatrix Quant Pack" -Foregrou
 Write-Host "==============================================================" -ForegroundColor Cyan
 Write-Host ""
 
-# 1. Detect NVIDIA GPU VRAM (MiB)
+# 1. Detect NVIDIA GPU VRAM (MiB) & Driver CUDA Version
 $GpuName = "CPU / Non-NVIDIA GPU"
 $VramMiB = 0
 $HasNvidia = $false
+$DriverCudaVer = $null
 
 $NvidiaSmi = Get-Command nvidia-smi -ErrorAction SilentlyContinue
 if ($NvidiaSmi) {
@@ -42,12 +43,17 @@ if ($NvidiaSmi) {
             $VramMiB = [int]$Matches[2]
             $HasNvidia = $true
         }
+        $SmiHeader = (& $NvidiaSmi.Source 2>$null | Out-String)
+        if ($SmiHeader -match "CUDA(?:\s+UMD)?\s+Version:\s*(\d+\.\d+)") {
+            $DriverCudaVer = [version]$Matches[1]
+        }
     } catch { }
 }
 
 if ($HasNvidia) {
     $VramGB = [math]::Round($VramMiB / 1024.0, 1)
-    Write-Host "[GPU] Detected: $GpuName ($VramGB GB VRAM)" -ForegroundColor Green
+    $CudaNote = if ($DriverCudaVer) { ", Driver CUDA $DriverCudaVer" } else { "" }
+    Write-Host "[GPU] Detected: $GpuName ($VramGB GB VRAM$CudaNote)" -ForegroundColor Green
 } else {
     Write-Host "[GPU] No NVIDIA GPU detected via nvidia-smi. CPU / Vulkan fallback mode ready." -ForegroundColor Yellow
 }
@@ -146,31 +152,73 @@ if ($LlamaBinDir -and (Test-Path (Join-Path $LlamaBinDir "llama-server.exe"))) {
     $ResolvedServer = Join-Path $BinDir "llama-server.exe"
     Write-Host "[LLAMA] Found existing llama-server.exe at $ResolvedServer" -ForegroundColor Green
 } else {
-    Write-Host "[LLAMA] Fetching latest llama.cpp release metadata from GitHub..." -ForegroundColor Cyan
+    Write-Host "[LLAMA] Fetching latest llama.cpp releases from GitHub..." -ForegroundColor Cyan
     $Headers = @{ "User-Agent" = "Qwen35-AppSec-Installer" }
-    $Release = Invoke-RestMethod -Uri "https://api.github.com/repos/ggml-org/llama.cpp/releases/latest" -Headers $Headers
-    $Assets = $Release.assets
+    $ReleasesRaw = Invoke-RestMethod -Uri "https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=20" -Headers $Headers
+    $Releases = @($ReleasesRaw | ForEach-Object { $_ })
 
+    $SelectedRelease = $null
     $PrimaryAsset = $null
     $RuntimeAsset = $null
-    if ($HasNvidia) {
-        $PrimaryAsset = $Assets | Where-Object { $_.name -match "^llama-.*-bin-win-cuda-12.*-x64\.zip$" } | Select-Object -First 1
+    $InspectedTags = @()
+
+    foreach ($Rel in $Releases) {
+        if ($Rel.draft -eq $true) { continue }
+        $Assets = @($Rel.assets | ForEach-Object { $_ } | Where-Object { $_ -and $_.name })
+        if ($Assets.Count -eq 0) { continue }
+        $InspectedTags += $Rel.tag_name
+
+        if ($HasNvidia) {
+            $CudaCandidates = @()
+            foreach ($Asset in $Assets) {
+                if ($Asset.name -match "^llama-.*-bin-win-cuda-(\d+\.\d+)-x64\.zip$") {
+                    $CudaCandidates += [PSCustomObject]@{
+                        Ver    = [version]$Matches[1]
+                        VerStr = $Matches[1]
+                        Asset  = $Asset
+                    }
+                }
+            }
+            if ($CudaCandidates.Count -gt 0) {
+                $Chosen = $null
+                if ($DriverCudaVer) {
+                    $Compat = @($CudaCandidates | Where-Object { $_.Ver -le $DriverCudaVer } | Sort-Object Ver -Descending)
+                    if ($Compat.Count -gt 0) { $Chosen = $Compat[0] }
+                }
+                if (-not $Chosen) {
+                    $Cuda12 = @($CudaCandidates | Where-Object { $_.Ver.Major -eq 12 } | Sort-Object Ver)
+                    if ($Cuda12.Count -gt 0) {
+                        $Chosen = $Cuda12[0]
+                    } else {
+                        $Chosen = @($CudaCandidates | Sort-Object Ver) | Select-Object -First 1
+                    }
+                }
+                $PrimaryAsset = $Chosen.Asset
+                $EscVer = [regex]::Escape($Chosen.VerStr)
+                $RuntimeAsset = $Assets | Where-Object { $_.name -match "^cudart-llama-.*bin-win-cuda-$EscVer-x64\.zip$" } | Select-Object -First 1
+                if (-not $RuntimeAsset) {
+                    $RuntimeAsset = $Assets | Where-Object { $_.name -match "^cudart-llama-bin-win-cuda-$EscVer-x64\.zip$" } | Select-Object -First 1
+                }
+            }
+        }
         if (-not $PrimaryAsset) {
-            $PrimaryAsset = $Assets | Where-Object { $_.name -match "^llama-.*-bin-win-cuda.*-x64\.zip$" } | Select-Object -First 1
+            $PrimaryAsset = $Assets | Where-Object { $_.name -match "^llama-.*-bin-win-vulkan-x64\.zip$" } | Select-Object -First 1
         }
-        $RuntimeAsset = $Assets | Where-Object { $_.name -match "^cudart-llama-bin-win-cuda-12.*-x64\.zip$" } | Select-Object -First 1
-        if (-not $RuntimeAsset) {
-            $RuntimeAsset = $Assets | Where-Object { $_.name -match "^cudart-llama-bin-win-cuda.*-x64\.zip$" } | Select-Object -First 1
+        if (-not $PrimaryAsset) {
+            $PrimaryAsset = $Assets | Where-Object { $_.name -match "^llama-.*-bin-win-cpu-x64\.zip$" } | Select-Object -First 1
+        }
+        if ($PrimaryAsset) {
+            $SelectedRelease = $Rel
+            break
         }
     }
+
     if (-not $PrimaryAsset) {
-        $PrimaryAsset = $Assets | Where-Object { $_.name -match "^llama-.*-bin-win-vulkan-x64\.zip$" } | Select-Object -First 1
+        throw ("Could not find a compatible Windows llama.cpp zip asset across GitHub releases: " + ($InspectedTags -join ", "))
     }
-    if (-not $PrimaryAsset) {
-        $PrimaryAsset = $Assets | Where-Object { $_.name -match "^llama-.*-bin-win-cpu-x64\.zip$" } | Select-Object -First 1
-    }
-    if (-not $PrimaryAsset) {
-        throw "Could not find a compatible Windows llama.cpp zip asset in latest GitHub release."
+    Write-Host "[LLAMA] Selected release $($SelectedRelease.tag_name): $($PrimaryAsset.name)" -ForegroundColor Green
+    if ($RuntimeAsset) {
+        Write-Host "[LLAMA] Runtime package: $($RuntimeAsset.name)" -ForegroundColor DarkGray
     }
 
     foreach ($Asset in @($PrimaryAsset, $RuntimeAsset)) {
