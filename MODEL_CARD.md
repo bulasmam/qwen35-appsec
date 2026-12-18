@@ -158,7 +158,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 from peft import PeftModel
 
 base_id = "unsloth/Qwen3.5-9B"
-adapter_id = "alfonsomartin/Qwen3.5-9B-AppSec-v2.1"
+adapter_id = "posewalker/Qwen3.5-9B-AppSec-v2.1"
 
 tokenizer = AutoTokenizer.from_pretrained(adapter_id)
 base_model = AutoModelForCausalLM.from_pretrained(

@@ -9,7 +9,7 @@
 #>
 [CmdletBinding()]
 param(
-    [string]$HfRepo = "alfonsomartin/Qwen3.5-9B-AppSec-v2.1",
+    [string]$HfRepo = "posewalker/Qwen3.5-9B-AppSec-v2.1",
     [string]$InstallDir = "$env:USERPROFILE\qwen35-appsec-local",
     [ValidateSet("auto", "Q5_K_M", "Q4_K_M", "IQ4_XS", "IQ3_M")]
     [string]$Quant = "auto",

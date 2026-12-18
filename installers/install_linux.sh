@@ -3,7 +3,7 @@ set -euo pipefail
 
 # One-Click Local Installer for Qwen3.5-9B-AppSec-v2.1 (Linux / WSL2 CUDA, Vulkan & CPU)
 
-HF_REPO="alfonsomartin/Qwen3.5-9B-AppSec-v2.1"
+HF_REPO="posewalker/Qwen3.5-9B-AppSec-v2.1"
 INSTALL_DIR="${HOME}/qwen35-appsec-local"
 QUANT="auto"
 PORT="8080"

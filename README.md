@@ -42,12 +42,12 @@ Auto-detects your GPU VRAM via `nvidia-smi`, recommends the best `imatrix` quant
   ```powershell
   .\installers\install_windows.bat
   # or non-interactive custom call:
-  .\installers\install_windows.ps1 -HfRepo "alfonsomartin/Qwen3.5-9B-AppSec-v2.1" -Quant auto
+  .\installers\install_windows.ps1 -HfRepo "posewalker/Qwen3.5-9B-AppSec-v2.1" -Quant auto
   ```
 - **Linux:**
   ```bash
   chmod +x installers/install_linux.sh
-  ./installers/install_linux.sh --hf-repo alfonsomartin/Qwen3.5-9B-AppSec-v2.1
+  ./installers/install_linux.sh --hf-repo posewalker/Qwen3.5-9B-AppSec-v2.1
   ```
 
 ---
@@ -104,14 +104,15 @@ uv run --with matplotlib python scripts/plot_final_card.py
 python scripts/merge_lora_bf16.py
 python scripts/build_imatrix_calib.py
 hf auth login
-python scripts/upload_hf_lora.py --repo-id alfonsomartin/Qwen3.5-9B-AppSec-v2.1 --gguf-dir exports
+python scripts/upload_hf_lora.py --repo-id posewalker/Qwen3.5-9B-AppSec-v2.1 --gguf-dir exports
 ```
 
 ---
 
 ## Links
 
-- **Hugging Face Model & GGUFs:** [alfonsomartin/Qwen3.5-9B-AppSec-v2.1](https://huggingface.co/alfonsomartin/Qwen3.5-9B-AppSec-v2.1)
+- **Hugging Face Model & GGUFs (`9B v2.1`):** [posewalker/Qwen3.5-9B-AppSec-v2.1](https://huggingface.co/posewalker/Qwen3.5-9B-AppSec-v2.1)
+- **Follow-up MoE Release (`35B-A3B v3.1`):** [posewalker/Qwen4-35B-A3B-AppSec-v3.1](https://huggingface.co/posewalker/Qwen4-35B-A3B-AppSec-v3.1)
 - **GitHub Repository:** [bulasmam/qwen35-appsec](https://github.com/bulasmam/qwen35-appsec)
 - **Base Model:** [`unsloth/Qwen3.5-9B`](https://huggingface.co/unsloth/Qwen3.5-9B)
 - **License:** [Apache-2.0](LICENSE)
